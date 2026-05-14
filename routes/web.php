@@ -1,0 +1,29 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Admin\ProductController;
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+// Login Routes
+Route::controller(AuthController::class)->group(function () {
+    Route::get('/login', 'loginForm')->name('login');
+    Route::post('/login', 'login')->name('login.post');
+    Route::post('/logout', 'logout')->name('logout');
+});
+
+// Admin Routes
+Route::prefix('/admin')->name('admin')->middleware(['auth', 'admin'])->group(function () {
+    Route::prefix('product')->name('.product.')->controller(ProductController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/create', 'create')->name('create');
+        Route::post('/store', 'store')->name('store');
+        Route::get('/show/{product}', 'show')->name('show');
+        Route::get('/edit/{product}', 'edit')->name('edit');
+        Route::put('/update/{product}', 'update')->name('update');
+        Route::delete('/delete/{product}', 'destroy')->name('destroy');
+    });
+});
