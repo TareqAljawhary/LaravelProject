@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\CategoryController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -17,6 +18,8 @@ Route::controller(AuthController::class)->group(function () {
 
 // Admin Routes
 Route::prefix('/admin')->name('admin')->middleware(['auth', 'admin'])->group(function () {
+
+    // Product Routes
     Route::prefix('product')->name('.product.')->controller(ProductController::class)->group(function () {
         Route::get('/', 'index')->name('index');
         Route::get('/create', 'create')->name('create');
@@ -26,4 +29,16 @@ Route::prefix('/admin')->name('admin')->middleware(['auth', 'admin'])->group(fun
         Route::put('/update/{product}', 'update')->name('update');
         Route::delete('/delete/{product}', 'destroy')->name('destroy');
     });
+
+    // Category Routes
+    Route::prefix('categories')->name('.categories.')->controller(CategoryController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/create', 'create')->name('create');
+        Route::post('/store', 'store')->name('store');
+        Route::get('/show/{category}', 'show')->name('show');
+        Route::get('/edit/{category}', 'edit')->name('edit');
+        Route::put('/update/{category}', 'update')->name('update');
+        Route::delete('/delete/{category}', 'destroy')->name('destroy');
+    });
+
 });
