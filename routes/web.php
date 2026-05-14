@@ -4,8 +4,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ShopController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\OrderController;
 
 // Frontend Routes
 Route::get('/', [ShopController::class, 'home']);
@@ -18,6 +20,11 @@ Route::get('/cart/add/{id}', [CartController::class, 'add']);
 Route::post('/cart/update/{id}', [CartController::class, 'update']);
 Route::get('/cart/remove/{id}', [CartController::class, 'remove']);
 Route::get('/cart/clear', [CartController::class, 'clear']);
+
+// Checkout Routes
+Route::get('/checkout', [CheckoutController::class, 'index']);
+Route::post('/checkout', [CheckoutController::class, 'store']);
+Route::get('/order/confirmation/{id}', [CheckoutController::class, 'confirmation']);
 
 // Login Routes
 Route::controller(AuthController::class)->group(function () {
@@ -49,6 +56,13 @@ Route::prefix('/admin')->name('admin')->middleware(['auth', 'admin'])->group(fun
         Route::get('/edit/{category}', 'edit')->name('edit');
         Route::put('/update/{category}', 'update')->name('update');
         Route::delete('/delete/{category}', 'destroy')->name('destroy');
+    });
+
+    // Order Routes
+    Route::prefix('orders')->name('.orders.')->controller(OrderController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/show/{order}', 'show')->name('show');
+        Route::put('/update/{order}', 'update')->name('update');
     });
 
 });

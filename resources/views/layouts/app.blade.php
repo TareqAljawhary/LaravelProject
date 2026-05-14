@@ -54,6 +54,12 @@
                             <p>Categories</p>
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a href="/admin/orders" class="nav-link {{ request()->is('admin/orders*') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-shopping-bag"></i>
+                            <p>Orders</p>
+                        </a>
+                    </li>
                 </ul>
             </nav>
         </div>
