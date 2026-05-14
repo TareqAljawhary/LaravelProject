@@ -2,12 +2,14 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ShopController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\CategoryController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Frontend Routes
+Route::get('/', [ShopController::class, 'home']);
+Route::get('/shop', [ShopController::class, 'index']);
+Route::get('/shop/{id}', [ShopController::class, 'show']);
 
 // Login Routes
 Route::controller(AuthController::class)->group(function () {
