@@ -3,20 +3,23 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ProductController extends Controller
 {
     public function index()
     {
-        $products = Product::all();
+        $products = Product::with('category')->get();
         return view('admin.products.index', compact('products'));
     }
 
     public function create()
     {
-        return view('admin.products.create');
+        $categories = Category::all();
+        return view('admin.products.create', compact('categories'));
     }
 
     public function store(Request $request)
@@ -27,8 +30,8 @@ class ProductController extends Controller
         }
 
         $product = new Product();
-        $product->category_id = 1;
-        $product->user_id = 1;
+        $product->category_id = $request->category_id;
+        $product->user_id = Auth::id();
         $product->title = $request->title;
         $product->keywords = $request->keywords;
         $product->description = $request->description;
@@ -52,11 +55,14 @@ class ProductController extends Controller
 
     public function edit(Product $product)
     {
-        return view('admin.products.edit', compact('product'));
+        $categories = Category::all();
+        return view('admin.products.edit', compact('product', 'categories'));
     }
 
     public function update(Request $request, Product $product)
     {
+        $product->category_id = $request->category_id;
+        $product->user_id = Auth::id();
         $product->title = $request->title;
         $product->keywords = $request->keywords;
         $product->description = $request->description;

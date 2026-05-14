@@ -1,4 +1,17 @@
 <div class="mb-3">
+    <label class="form-label">Category</label>
+    <select name="category_id" class="form-select">
+        <option value="">Select Category</option>
+        @foreach($categories as $item)
+            <option value="{{ $item->id }}"
+                {{ old('category_id', $product->category_id ?? '') == $item->id ? 'selected' : '' }}>
+                {{ $item->full_path }}
+            </option>
+        @endforeach
+    </select>
+</div>
+
+<div class="mb-3">
     <label class="form-label">Title</label>
     <input type="text" name="title" class="form-control"
            value="{{ old('title', $product->title ?? '') }}">
