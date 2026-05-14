@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ShopController;
+use App\Http\Controllers\CartController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\CategoryController;
 
@@ -10,6 +11,13 @@ use App\Http\Controllers\Admin\CategoryController;
 Route::get('/', [ShopController::class, 'home']);
 Route::get('/shop', [ShopController::class, 'index']);
 Route::get('/shop/{id}', [ShopController::class, 'show']);
+
+// Cart Routes
+Route::get('/cart', [CartController::class, 'index']);
+Route::get('/cart/add/{id}', [CartController::class, 'add']);
+Route::post('/cart/update/{id}', [CartController::class, 'update']);
+Route::get('/cart/remove/{id}', [CartController::class, 'remove']);
+Route::get('/cart/clear', [CartController::class, 'clear']);
 
 // Login Routes
 Route::controller(AuthController::class)->group(function () {

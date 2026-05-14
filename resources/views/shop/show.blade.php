@@ -62,7 +62,10 @@
                 </table>
 
                 <div class="d-flex gap-2 mt-3">
-                    <a href="/shop" class="btn btn-secondary">
+                    <a href="/cart/add/{{ $product->id }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </a>
+                    <a href="/shop" class="btn btn-secondary btn-lg">
                         <i class="fas fa-arrow-left"></i> Back to Shop
                     </a>
                 </div>
