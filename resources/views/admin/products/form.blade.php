@@ -51,6 +51,13 @@
                                    placeholder="Product title..."
                                    class="form-control-admin">
                         </div>
+                        <div class="mb-3">
+                            <label class="form-label-admin">Brand</label>
+                            <input type="text" name="brand"
+                                   value="{{ old('brand', $product->brand ?? '') }}"
+                                   placeholder="e.g. Apple, Samsung..."
+                                   class="form-control-admin">
+                        </div>
 
                         <div class="mb-3">
                             <label class="form-label-admin">Keywords</label>

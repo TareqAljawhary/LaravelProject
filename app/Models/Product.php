@@ -10,6 +10,7 @@ class Product extends Model
         'category_id',
         'user_id',
         'title',
+        'brand',
         'keywords',
         'description',
         'detail',

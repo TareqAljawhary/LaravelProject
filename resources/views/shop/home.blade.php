@@ -193,7 +193,7 @@
             <div class="section-underline"></div>
 
             <div class="row g-3">
-                @foreach(\App\Models\Category::whereNull('parent_id')->withCount('products')->get() as $cat)
+                @foreach(\App\Models\Category::whereNull('parent_id')->with('children.products')->withCount('products')->get() as $cat)
                     <div class="col-lg-3 col-md-4 col-sm-6">
                         <a href="{{ route('shop.index', ['category' => $cat->id]) }}"
                            style="display:block; background:#fff;
@@ -208,8 +208,9 @@
                                 <i class="fas fa-tags" style="font-size:22px; color:var(--primary);"></i>
                             </div>
                             <div style="font-size:14px; font-weight:700; color:var(--navy);">{{ $cat->name }}</div>
-                            <div style="font-size:12px; color:#999; margin-top:4px;">{{ $cat->products_count }} Products</div>
-                        </a>
+                            <div style="font-size:12px; color:#999; margin-top:4px;">
+                                {{ $cat->products_count + $cat->children->sum(fn($child) => $child->products->count()) }} Products
+                            </div>                        </a>
                     </div>
                 @endforeach
             </div>

@@ -131,7 +131,7 @@
                     </div>
                     <div>
                         <span style="color:#999; width:110px; display:inline-block;">Brand:</span>
-                        <span style="font-weight:600; color:var(--navy);">E-Mart</span>
+                        <span style="font-weight:600; color:var(--navy);">{{ $product->brand ?? 'E-Mart' }}</span>
                     </div>
                     @if($product->category)
                         <div>
@@ -283,7 +283,7 @@
                         </tr>
                         <tr>
                             <td style="padding:12px 16px; color:#999;">Brand</td>
-                            <td style="padding:12px 16px; font-weight:600; color:var(--navy);">E-Mart</td>
+                            <td style="padding:12px 16px; font-weight:600; color:var(--navy);">{{ $product->brand ?? 'E-Mart' }}</td>
                         </tr>
                     </table>
                 </div>

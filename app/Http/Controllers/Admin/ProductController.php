@@ -33,6 +33,7 @@ class ProductController extends Controller
         $product->category_id = $request->category_id;
         $product->user_id = Auth::id();
         $product->title = $request->title;
+        $product->brand = $request->brand;
         $product->keywords = $request->keywords;
         $product->description = $request->description;
         $product->detail = $request->detail;
@@ -64,6 +65,7 @@ class ProductController extends Controller
         $product->category_id = $request->category_id;
         $product->user_id = Auth::id();
         $product->title = $request->title;
+        $product->brand = $request->brand;
         $product->keywords = $request->keywords;
         $product->description = $request->description;
         $product->detail = $request->detail;
