@@ -2,71 +2,219 @@
 
 @section('title', 'Shop')
 
-@section('content')
-    <div class="container mt-4">
-        <div class="row">
+@section('breadcrumb')
+    <a href="{{ route('shop.home') }}">Home</a>
+    <span class="bc-sep">/</span>
+    <span class="bc-current">Shop</span>
+@endsection
 
-            <!-- Sidebar Categories -->
-            <div class="col-md-3">
-                <div class="card mb-4">
-                    <div class="card-header bg-dark text-white">
-                        <h5 class="mb-0">Categories</h5>
-                    </div>
-                    <div class="list-group list-group-flush">
-                        <a href="/shop" class="list-group-item list-group-item-action {{ !request('category') ? 'active' : '' }}">
-                            All Products
-                        </a>
-                        @foreach($categories as $category)
-                            <a href="/shop?category={{ $category->id }}"
-                               class="list-group-item list-group-item-action {{ request('category') == $category->id ? 'active' : '' }}">
-                                {{ $category->name }}
-                            </a>
-                        @endforeach
-                    </div>
+@section('content')
+    <div class="container" style="padding: 40px 0 60px;">
+        <div class="row g-4">
+
+            {{-- ── LEFT SIDEBAR ── --}}
+            <div class="col-lg-3">
+
+                {{-- Search Box --}}
+                <div style="margin-bottom: 28px;">
+                    <div class="widget-title">Search</div>
+                    <form action="{{ route('shop.index') }}" method="GET">
+                        <div style="display:flex; border:2px solid var(--border); border-radius:3px; overflow:hidden; height:42px;">
+                            <input type="text" name="search"
+                                   value="{{ request('search') }}"
+                                   placeholder="Search products..."
+                                   style="flex:1; border:none; padding:0 14px; font-size:13px; outline:none;">
+                            <button type="submit"
+                                    style="background:var(--primary); border:none; color:#fff; padding:0 14px; cursor:pointer;">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </form>
                 </div>
+
+                {{-- Categories --}}
+                <div style="margin-bottom: 28px;">
+                    <div class="widget-title">Categories</div>
+                    <ul class="cat-filter-list">
+                        <li>
+                            <a href="{{ route('shop.index') }}"
+                               class="{{ !request('category') ? 'active' : '' }}">
+                                <span>All Products</span>
+                                <span style="font-size:12px; color:#999;">{{ \App\Models\Product::count() }}</span>
+                            </a>
+                        </li>
+                        @foreach($categories as $cat)
+                            <li>
+                                <a href="{{ route('shop.index', ['category' => $cat->id, 'search' => request('search')]) }}"
+                                   class="{{ request('category') == $cat->id ? 'active' : '' }}">
+                                    <span>{{ $cat->name }}</span>
+                                    <span style="font-size:12px; color:#999;">{{ $cat->products->count() }}</span>
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+
+                {{-- Price Filter --}}
+                <div style="margin-bottom: 28px;">
+                    <div class="widget-title">Price Range</div>
+                    <form action="{{ route('shop.index') }}" method="GET">
+                        @if(request('category'))
+                            <input type="hidden" name="category" value="{{ request('category') }}">
+                        @endif
+                        @if(request('search'))
+                            <input type="hidden" name="search" value="{{ request('search') }}">
+                        @endif
+                        <div class="d-flex gap-2 align-items-center mb-3">
+                            <input type="number" name="min_price"
+                                   value="{{ request('min_price') }}"
+                                   placeholder="Min $"
+                                   style="width:50%; border:1px solid var(--border);
+                                      padding:8px 10px; font-size:13px; outline:none;
+                                      border-radius:3px;">
+                            <span style="color:#999;">—</span>
+                            <input type="number" name="max_price"
+                                   value="{{ request('max_price') }}"
+                                   placeholder="Max $"
+                                   style="width:50%; border:1px solid var(--border);
+                                      padding:8px 10px; font-size:13px; outline:none;
+                                      border-radius:3px;">
+                        </div>
+                        <button type="submit" class="btn-emart w-100" style="border-radius:3px; justify-content:center;">
+                            Filter
+                        </button>
+                    </form>
+                </div>
+
+                {{-- Clear Filters --}}
+                @if(request()->hasAny(['category', 'search', 'min_price', 'max_price']))
+                    <a href="{{ route('shop.index') }}"
+                       style="display:block; text-align:center; font-size:13px;
+                      color:var(--primary); border:1px dashed var(--primary);
+                      padding:9px; border-radius:3px;">
+                        <i class="fas fa-times me-1"></i> Clear All Filters
+                    </a>
+                @endif
+
             </div>
 
-            <!-- Products Grid -->
-            <div class="col-md-9">
-                <h3 class="mb-4">
-                    {{ request('category') ? $categories->find(request('category'))->name ?? 'Products' : 'All Products' }}
-                </h3>
-                <div class="row">
-                    @forelse($products as $product)
-                        <div class="col-md-4 mb-4">
-                            <div class="card h-100 shadow-sm">
-                                @if($product->image)
-                                    <img src="{{ asset('storage/' . $product->image) }}"
-                                         class="card-img-top" style="height: 180px; object-fit: cover;">
-                                @else
-                                    <div class="bg-secondary text-white d-flex align-items-center justify-content-center"
-                                         style="height: 180px;">
-                                        <i class="fas fa-image fa-2x"></i>
+            {{-- ── RIGHT PRODUCT GRID ── --}}
+            <div class="col-lg-9">
+
+                {{-- Top Bar --}}
+                <div class="d-flex justify-content-between align-items-center mb-4"
+                     style="border-bottom:1px solid var(--border); padding-bottom:14px;">
+                    <div>
+                    <span style="font-size:13px; color:#999;">
+                        Showing
+                        <strong style="color:var(--navy);">{{ $products->count() }}</strong>
+                        products
+                        @if(request('search'))
+                            for <strong style="color:var(--primary);">"{{ request('search') }}"</strong>
+                        @endif
+                        @if(request('category'))
+                            @php $activeCat = $categories->find(request('category')); @endphp
+                            @if($activeCat)
+                                in <strong style="color:var(--primary);">{{ $activeCat->name }}</strong>
+                            @endif
+                        @endif
+                    </span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <span style="font-size:13px; color:#999;">Sort by:</span>
+                        <form action="{{ route('shop.index') }}" method="GET" id="sort-form">
+                            @if(request('category'))
+                                <input type="hidden" name="category" value="{{ request('category') }}">
+                            @endif
+                            @if(request('search'))
+                                <input type="hidden" name="search" value="{{ request('search') }}">
+                            @endif
+                            <select name="sort" onchange="document.getElementById('sort-form').submit()"
+                                    style="border:1px solid var(--border); padding:7px 12px;
+                                       font-size:13px; outline:none; border-radius:3px; cursor:pointer;">
+                                <option value="latest"    {{ request('sort') == 'latest'     ? 'selected' : '' }}>Latest</option>
+                                <option value="price_asc" {{ request('sort') == 'price_asc'  ? 'selected' : '' }}>Price: Low to High</option>
+                                <option value="price_desc"{{ request('sort') == 'price_desc' ? 'selected' : '' }}>Price: High to Low</option>
+                                <option value="name_asc"  {{ request('sort') == 'name_asc'   ? 'selected' : '' }}>Name: A–Z</option>
+                            </select>
+                        </form>
+                    </div>
+                </div>
+
+                {{-- Product Grid --}}
+                @if($products->count() > 0)
+                    <div class="row g-3">
+                        @foreach($products as $product)
+                            <div class="col-lg-4 col-md-6">
+                                <div class="product-card">
+
+                                    {{-- Badges --}}
+                                    @if($product->created_at->diffInDays() < 30)
+                                        <span class="badge-new">New</span>
+                                    @endif
+
+                                    {{-- Image --}}
+                                    <div class="prod-img-wrap">
+                                        <a href="{{ route('shop.show', $product->id) }}">
+                                            @if($product->image)
+                                                <img src="{{ asset('storage/' . $product->image) }}"
+                                                     alt="{{ $product->title }}">
+                                            @else
+                                                <div style="height:220px;
+                                                background:linear-gradient(135deg,#1a1a2e,#16213e);
+                                                display:flex; align-items:center; justify-content:center;">
+                                                    <i class="fas fa-image"
+                                                       style="font-size:48px; color:rgba(233,69,96,0.4);"></i>
+                                                </div>
+                                            @endif
+                                        </a>
                                     </div>
-                                @endif
-                                <div class="card-body">
-                                    <h6 class="card-title">{{ $product->title }}</h6>
-                                    <p class="text-muted small">{{ Str::limit($product->description, 60) }}</p>
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <span class="h6 text-primary mb-0">${{ $product->price }}</span>
-                                        @if($product->discount > 0)
-                                            <span class="badge bg-danger">{{ $product->discount }}% OFF</span>
+
+                                    <div class="card-body">
+                                        @if($product->category)
+                                            <div class="prod-category-tag">{{ $product->category->name }}</div>
                                         @endif
+
+                                        <div class="prod-name">
+                                            <a href="{{ route('shop.show', $product->id) }}" style="color:inherit;">
+                                                {{ $product->title }}
+                                            </a>
+                                        </div>
+
+                                        <div class="stars mb-2">
+                                            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                            <span style="font-size:11px; color:#999; margin-left:4px;">(4)</span>
+                                        </div>
+
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <span class="prod-price">${{ number_format($product->price, 2) }}</span>
+                                            <a href="{{ route('shop.show', $product->id) }}"
+                                               class="btn-emart"
+                                               style="padding:7px 14px; font-size:12px; border-radius:3px;">
+                                                View
+                                            </a>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="card-footer">
-                                    <a href="/shop/{{ $product->id }}" class="btn btn-primary btn-sm w-100">View Product</a>
                                 </div>
                             </div>
-                        </div>
-                    @empty
-                        <div class="col-12 text-center">
-                            <p>No products found.</p>
-                        </div>
-                    @endforelse
-                </div>
-            </div>
+                        @endforeach
+                    </div>
 
+                @else
+                    {{-- Empty State --}}
+                    <div class="text-center py-5">
+                        <i class="fas fa-search fa-3x mb-3" style="color:var(--primary); opacity:0.4;"></i>
+                        <h5 style="color:var(--navy); font-weight:700;">No products found</h5>
+                        <p style="color:#999; font-size:14px;">Try adjusting your search or filter criteria.</p>
+                        <a href="{{ route('shop.index') }}" class="btn-emart mt-2" style="border-radius:3px;">
+                            Clear Filters
+                        </a>
+                    </div>
+                @endif
+
+            </div>
         </div>
     </div>
 @endsection

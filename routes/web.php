@@ -10,21 +10,21 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\OrderController;
 
 // Frontend Routes
-Route::get('/', [ShopController::class, 'home']);
-Route::get('/shop', [ShopController::class, 'index']);
-Route::get('/shop/{id}', [ShopController::class, 'show']);
+Route::get('/', [ShopController::class, 'home'])->name('shop.home');
+Route::get('/shop', [ShopController::class, 'index'])->name('shop.index');
+Route::get('/shop/{id}', [ShopController::class, 'show'])->name('shop.show');
 
 // Cart Routes
-Route::get('/cart', [CartController::class, 'index']);
-Route::get('/cart/add/{id}', [CartController::class, 'add']);
-Route::post('/cart/update/{id}', [CartController::class, 'update']);
-Route::get('/cart/remove/{id}', [CartController::class, 'remove']);
-Route::get('/cart/clear', [CartController::class, 'clear']);
+Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+Route::post('/cart/add/{id}', [CartController::class, 'add'])->name('cart.add');
+Route::post('/cart/update/{id}', [CartController::class, 'update'])->name('cart.update');
+Route::delete('/cart/remove/{id}', [CartController::class, 'remove'])->name('cart.remove');
+Route::delete('/cart/clear', [CartController::class, 'clear'])->name('cart.clear');
 
 // Checkout Routes
-Route::get('/checkout', [CheckoutController::class, 'index']);
-Route::post('/checkout', [CheckoutController::class, 'store']);
-Route::get('/order/confirmation/{id}', [CheckoutController::class, 'confirmation']);
+Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
+Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+Route::get('/order/confirmation/{id}', [CheckoutController::class, 'confirmation'])->name('checkout.confirmation');
 
 // Login Routes
 Route::controller(AuthController::class)->group(function () {
