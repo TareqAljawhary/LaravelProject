@@ -27,7 +27,6 @@
             </h2>
             <p style="font-size:15px; color:#999; max-width:480px; margin:0 auto;">
                 Thank you for your purchase. Your order has been received and is being processed.
-                We'll send you a confirmation email shortly.
             </p>
         </div>
 
@@ -38,13 +37,11 @@
                     {{-- ── ORDER INFO ── --}}
                     <div style="border:1px solid var(--border); border-radius:4px;
                         overflow:hidden; margin-bottom:24px;">
-
                         <div style="background:var(--navy); color:#fff; padding:14px 20px;
                             font-size:13px; font-weight:700;
                             text-transform:uppercase; letter-spacing:1px;">
                             <i class="fas fa-receipt me-2"></i> Order Information
                         </div>
-
                         <div style="background:#fff; padding:24px;">
                             <div class="row g-3">
                                 <div class="col-sm-3 col-6">
@@ -65,7 +62,7 @@
                                     <div style="font-size:11px; color:#999; text-transform:uppercase;
                                         letter-spacing:1px; margin-bottom:6px;">Total</div>
                                     <div style="font-size:15px; font-weight:800; color:var(--primary);">
-                                        ${{ number_format($order->total_price, 2) }}
+                                        ${{ number_format($order->total, 2) }}
                                     </div>
                                 </div>
                                 <div class="col-sm-3 col-6">
@@ -84,7 +81,6 @@
                     {{-- ── ORDER ITEMS ── --}}
                     <div style="border:1px solid var(--border); border-radius:4px;
                         overflow:hidden; margin-bottom:24px;">
-
                         <div style="background:var(--navy); color:#fff; padding:14px 20px;
                             font-size:13px; font-weight:700;
                             text-transform:uppercase; letter-spacing:1px;">
@@ -111,21 +107,12 @@
                                         <div class="d-flex align-items-center gap-3">
                                             <div style="width:55px; height:55px; flex-shrink:0;
                                             border:1px solid var(--border); border-radius:3px;
-                                            overflow:hidden; background:#f8f8f8;">
-                                                @if($item->product && $item->product->image)
-                                                    <img src="{{ asset('storage/' . $item->product->image) }}"
-                                                         style="width:100%; height:100%; object-fit:cover;">
-                                                @else
-                                                    <div style="width:100%; height:100%;
-                                                    background:linear-gradient(135deg,#1a1a2e,#16213e);
-                                                    display:flex; align-items:center; justify-content:center;">
-                                                        <i class="fas fa-image"
-                                                           style="color:rgba(233,69,96,0.4); font-size:16px;"></i>
-                                                    </div>
-                                                @endif
+                                            overflow:hidden; background:#f8f8f8;
+                                            display:flex; align-items:center; justify-content:center;">
+                                                <i class="fas fa-box" style="color:#ddd; font-size:20px;"></i>
                                             </div>
                                             <div style="font-size:13px; font-weight:600; color:var(--navy);">
-                                                {{ $item->product->name ?? 'Product' }}
+                                                {{ $item->product_title }}
                                             </div>
                                         </div>
                                     </div>
@@ -152,7 +139,7 @@
                                     <div class="d-flex justify-content-between mb-2">
                                         <span style="font-size:13px; color:#777;">Subtotal</span>
                                         <span style="font-size:13px; font-weight:700; color:var(--navy);">
-                                    ${{ number_format($order->total_price, 2) }}
+                                    ${{ number_format($order->total, 2) }}
                                 </span>
                                     </div>
                                     <div class="d-flex justify-content-between mb-2">
@@ -163,7 +150,7 @@
                                          style="border-top:2px solid var(--border);">
                                         <span style="font-size:15px; font-weight:800; color:var(--navy);">Total</span>
                                         <span style="font-size:16px; font-weight:900; color:var(--primary);">
-                                    ${{ number_format($order->total_price, 2) }}
+                                    ${{ number_format($order->total, 2) }}
                                 </span>
                                     </div>
                                 </div>
@@ -199,18 +186,6 @@
                     </div>
 
                 </div>
-            </div>
-
-        @else
-            {{-- Fallback if no order --}}
-            <div style="text-align:center; padding:40px 0;">
-                <p style="color:#999; font-size:14px; margin-bottom:24px;">
-                    Your order has been placed. Thank you for shopping with E-Mart!
-                </p>
-                <a href="{{ route('shop.index') }}" class="btn-emart"
-                   style="border-radius:3px; padding:13px 32px; font-size:14px;">
-                    <i class="fas fa-shopping-bag me-2"></i> Continue Shopping
-                </a>
             </div>
         @endif
 

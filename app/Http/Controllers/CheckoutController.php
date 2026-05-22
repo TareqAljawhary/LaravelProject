@@ -26,10 +26,11 @@ class CheckoutController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name'    => 'required|string|max:255',
-            'email'   => 'required|email',
-            'phone'   => 'required|string|max:20',
-            'address' => 'required|string',
+            'first_name' => 'required|string|max:255',
+            'last_name'  => 'required|string|max:255',
+            'email'      => 'required|email',
+            'phone'      => 'required|string|max:20',
+            'address'    => 'required|string',
         ]);
 
         $cartItems = session()->get('cart', []);
@@ -39,10 +40,10 @@ class CheckoutController extends Controller
         }
 
         $order = Order::create([
-            'name'    => $request->name,
+            'name'    => $request->first_name . ' ' . $request->last_name,
             'email'   => $request->email,
             'phone'   => $request->phone,
-            'address' => $request->address,
+            'address' => $request->address . ', ' . $request->city . ', ' . $request->state . ', ' . $request->zip . ', ' . $request->country,
             'total'   => $total,
             'status'  => 'pending',
         ]);
