@@ -157,8 +157,12 @@
                             </div>
                             <div class="d-flex align-items-center justify-content-between mt-2">
                                 <div>
-                                    <span class="prod-price">${{ number_format($product->price, 2) }}</span>
-                                </div>
+                                    @if($product->discount > 0)
+                                        <span class="prod-price">${{ number_format($product->getDiscountedPrice(), 2) }}</span>
+                                        <span class="prod-price-old">${{ number_format($product->price, 2) }}</span>
+                                    @else
+                                        <span class="prod-price">${{ number_format($product->price, 2) }}</span>
+                                    @endif                                </div>
                                 <a href="{{ route('shop.show', $product->id) }}"
                                    class="btn-emart" style="padding:7px 14px; font-size:12px; border-radius:3px;">
                                     View

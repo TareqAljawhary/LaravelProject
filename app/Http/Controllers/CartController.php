@@ -27,7 +27,7 @@ class CartController extends Controller
         } else {
             $cart[$id] = [
                 'title'    => $product->title,
-                'price'    => $product->price,
+                'price'   => $product->getDiscountedPrice(),
                 'image'    => $product->image,
                 'quantity' => 1,
             ];

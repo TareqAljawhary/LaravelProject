@@ -287,7 +287,7 @@
                                 <div class="d-flex justify-content-between align-items-center"
                                      style="padding:14px 20px; border-bottom:1px solid var(--border);">
                                     <div style="font-size:13px; color:var(--text); flex:1; padding-right:10px;">
-                                        {{ $item['name'] }}
+                                        $item['title']
                                         <span style="color:var(--primary); font-weight:700;">
                                     × {{ $item['quantity'] }}
                                 </span>

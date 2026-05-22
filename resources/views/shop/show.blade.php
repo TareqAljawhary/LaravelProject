@@ -98,10 +98,24 @@
                 </div>
 
                 {{-- Price --}}
+                {{-- Price --}}
                 <div style="margin-bottom:20px;">
-                <span style="font-size:32px; font-weight:900; color:var(--primary);">
-                    ${{ number_format($product->price, 2) }}
-                </span>
+                    @if($product->discount > 0)
+                        <span style="font-size:32px; font-weight:900; color:var(--primary);">
+            ${{ number_format($product->getDiscountedPrice(), 2) }}
+        </span>
+                        <span style="font-size:18px; color:#999; text-decoration:line-through; margin-left:8px;">
+            ${{ number_format($product->price, 2) }}
+        </span>
+                        <span style="background:var(--primary); color:#fff; font-size:13px;
+                     font-weight:700; padding:4px 10px; border-radius:3px; margin-left:8px;">
+            -{{ $product->discount }}% OFF
+        </span>
+                    @else
+                        <span style="font-size:32px; font-weight:900; color:var(--primary);">
+            ${{ number_format($product->price, 2) }}
+        </span>
+                    @endif
                 </div>
 
                 {{-- Divider --}}

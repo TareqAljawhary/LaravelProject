@@ -30,4 +30,12 @@ class Product extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function getDiscountedPrice()
+    {
+        if ($this->discount > 0) {
+            return $this->price - ($this->price * $this->discount / 100);
+        }
+        return $this->price;
+    }
 }

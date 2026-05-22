@@ -11,8 +11,7 @@ class ShopController extends Controller
     public function home()
     {
         $featuredProducts = Product::where('status', 1)->take(8)->get();
-        $categories = Category::all();
-        return view('shop.home', compact('featuredProducts', 'categories'));
+        $categories = Category::with('children.products', 'products')->get();        return view('shop.home', compact('featuredProducts', 'categories'));
     }
 
     public function index(Request $request)

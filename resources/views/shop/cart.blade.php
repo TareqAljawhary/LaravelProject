@@ -72,7 +72,7 @@
                                             <div>
                                                 <div style="font-size:14px; font-weight:600; color:var(--navy);
                                                 margin-bottom:6px; line-height:1.4;">
-                                                    {{ $item['name'] }}
+                                                    {{ $item['title'] }}
                                                 </div>
                                                 <form action="{{ route('cart.remove', $id) }}" method="POST">
                                                     @csrf @method('DELETE')

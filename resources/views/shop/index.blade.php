@@ -43,14 +43,26 @@
                                 <span style="font-size:12px; color:#999;">{{ \App\Models\Product::count() }}</span>
                             </a>
                         </li>
-                        @foreach($categories as $cat)
+                        @foreach($categories->whereNull('parent_id') as $cat)
                             <li>
                                 <a href="{{ route('shop.index', ['category' => $cat->id, 'search' => request('search')]) }}"
                                    class="{{ request('category') == $cat->id ? 'active' : '' }}">
                                     <span>{{ $cat->name }}</span>
-                                    <span style="font-size:12px; color:#999;">{{ $cat->products->count() }}</span>
+                                    <span style="font-size:12px; color:#999;">
+                {{ $cat->products->count() + $cat->children->sum(fn($child) => $child->products->count()) }}
+            </span>
                                 </a>
                             </li>
+                            @foreach($cat->children as $child)
+                                <li>
+                                    <a href="{{ route('shop.index', ['category' => $child->id, 'search' => request('search')]) }}"
+                                       class="{{ request('category') == $child->id ? 'active' : '' }}"
+                                       style="padding-left:16px; font-size:12px; color:#888;">
+                                        <span><i class="fas fa-angle-right me-1"></i> {{ $child->name }}</span>
+                                        <span style="font-size:12px; color:#999;">{{ $child->products->count() }}</span>
+                                    </a>
+                                </li>
+                            @endforeach
                         @endforeach
                     </ul>
                 </div>
@@ -189,8 +201,12 @@
                                         </div>
 
                                         <div class="d-flex align-items-center justify-content-between">
-                                            <span class="prod-price">${{ number_format($product->price, 2) }}</span>
-                                            <a href="{{ route('shop.show', $product->id) }}"
+                                            @if($product->discount > 0)
+                                                <span class="prod-price">${{ number_format($product->getDiscountedPrice(), 2) }}</span>
+                                                <span class="prod-price-old">${{ number_format($product->price, 2) }}</span>
+                                            @else
+                                                <span class="prod-price">${{ number_format($product->price, 2) }}</span>
+                                            @endif                                            <a href="{{ route('shop.show', $product->id) }}"
                                                class="btn-emart"
                                                style="padding:7px 14px; font-size:12px; border-radius:3px;">
                                                 View
