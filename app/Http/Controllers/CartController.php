@@ -23,13 +23,13 @@ class CartController extends Controller
         $cart = session()->get('cart', []);
 
         if (isset($cart[$id])) {
-            $cart[$id]['quantity']++;
+            $cart[$id]['quantity'] += $request->quantity ?? 1;
         } else {
             $cart[$id] = [
                 'title'    => $product->title,
                 'price'   => $product->getDiscountedPrice(),
                 'image'    => $product->image,
-                'quantity' => 1,
+                'quantity' => $request->quantity ?? 1,
             ];
         }
 
