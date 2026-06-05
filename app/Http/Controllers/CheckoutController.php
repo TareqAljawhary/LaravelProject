@@ -31,26 +31,39 @@ class CheckoutController extends Controller
             'email'      => 'required|email',
             'phone'      => 'required|string|max:20',
             'address'    => 'required|string',
+            'city'       => 'required|string',
+            'country'    => 'required|string',
         ]);
 
         $cartItems = session()->get('cart', []);
-        $total = 0;
+        $subtotal = 0;
         foreach ($cartItems as $item) {
-            $total += $item['price'] * $item['quantity'];
+            $subtotal += $item['price'] * $item['quantity'];
         }
 
+        $shippingPrice = $subtotal >= 50 ? 0 : 9.99;
+        $total = $subtotal + $shippingPrice;
+
         $order = Order::create([
-            'name'    => $request->first_name . ' ' . $request->last_name,
-            'email'   => $request->email,
-            'phone'   => $request->phone,
-            'address' => $request->address . ', ' . $request->city . ', ' . $request->state . ', ' . $request->zip . ', ' . $request->country,
-            'total'   => $total,
-            'status'  => 'pending',
+            'name'            => $request->first_name . ' ' . $request->last_name,
+            'email'           => $request->email,
+            'phone'           => $request->phone,
+            'address'         => $request->address,
+            'city'            => $request->city,
+            'country'         => $request->country,
+            'zip_code'        => $request->zip,
+            'subtotal'        => $subtotal,
+            'shipping_price'  => $shippingPrice,
+            'total'           => $total,
+            'shipping_method' => 'standard',
+            'payment_method'  => $request->payment_method,
+            'status'          => 'New',
         ]);
 
-        foreach ($cartItems as $item) {
+        foreach ($cartItems as $id => $item) {
             OrderItem::create([
                 'order_id'      => $order->id,
+                'product_id'    => $id,
                 'product_title' => $item['title'],
                 'price'         => $item['price'],
                 'quantity'      => $item['quantity'],
@@ -59,7 +72,7 @@ class CheckoutController extends Controller
 
         session()->forget('cart');
 
-        return redirect('/order/confirmation/' . $order->id);
+        return redirect()->route('checkout.confirmation', $order->id);
     }
 
     public function confirmation($id)
