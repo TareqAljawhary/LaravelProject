@@ -372,24 +372,42 @@
                 <div class="d-flex justify-content-end align-items-center gap-4 header-icons">
 
                     {{-- Account --}}
-                    <div>
-                        @auth
-                            <a href="#">
+                    @auth
+                        <div class="dropdown">
+                            <a href="#" data-bs-toggle="dropdown"
+                               style="color:#ccc; font-size:13px; display:flex; align-items:center; gap:7px;">
                                 <i class="fas fa-user fa-lg"></i>
                                 <div>
                                     <div class="label-small">WELCOME</div>
                                     <div class="label-val">{{ Auth::user()->name }}</div>
                                 </div>
                             </a>
-                        @else
-                            <a href="{{ route('login') }}">
-                                <i class="fas fa-user fa-lg"></i>
-                                <div>
-                                    <div class="label-small">MY ACCOUNT</div>
-                                    <div class="label-val">LOGIN / JOIN</div>
-                                </div>
-                            </a>
-                        @endauth
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <a class="dropdown-item" href="{{ route('orders.index') }}">
+                                        <i class="fas fa-box me-2"></i> My Orders
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form action="{{ route('logout') }}" method="POST">
+                                        @csrf
+                                        <button type="submit" class="dropdown-item">
+                                            <i class="fas fa-sign-out-alt me-2"></i> Logout
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
+                    @else
+                        <a href="{{ route('login') }}">
+                            <i class="fas fa-user fa-lg"></i>
+                            <div>
+                                <div class="label-small">MY ACCOUNT</div>
+                                <div class="label-val">LOGIN / JOIN</div>
+                            </div>
+                        </a>
+                    @endauth
                     </div>
 
                     {{-- Cart --}}
@@ -398,18 +416,18 @@
                         $cartCount = count($cart);
                         $cartTotal = collect($cart)->sum(fn($i) => $i['price'] * $i['quantity']);
                     @endphp
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <a href="{{ route('cart.index') }}" style="position:relative; font-size:22px; color:#ccc;">
+                        <i class="fas fa-shopping-cart"></i>
+                        @if($cartCount > 0)
+                            <span class="cart-badge">{{ $cartCount }}</span>
+                        @endif
+                    </a>
                     <div>
-                        <a href="{{ route('cart.index') }}">
-                            <div class="position-relative" style="font-size:22px;">
-                                <i class="fas fa-shopping-cart"></i>
-                                @if($cartCount > 0)
-                                    <span class="cart-badge">{{ $cartCount }}</span>
-                                @endif
-                            </div>
-                            <div>
-                                <div class="label-small">MY CART</div>
-                                <div class="label-val">${{ number_format($cartTotal, 2) }}</div>
-                            </div>
+                        <div class="label-small">MY CART</div>
+                        <div class="label-val">${{ number_format($cartTotal, 2) }}</div>
+                    </div>
+                </div>
                         </a>
                     </div>
 

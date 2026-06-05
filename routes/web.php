@@ -30,9 +30,9 @@ Route::get('/order/confirmation/{id}', [CheckoutController::class, 'confirmation
 Route::controller(AuthController::class)->group(function () {
     Route::get('/login', 'loginForm')->name('login');
     Route::post('/login', 'login')->name('login.post');
-    Route::post('/logout', 'logout')->name('logout');
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
-
+Route::get('/my-orders', [App\Http\Controllers\OrderController::class, 'myOrders'])->name('orders.index')->middleware('auth');
 // Admin Routes
 Route::prefix('/admin')->name('admin')->middleware(['auth', 'admin'])->group(function () {
 
