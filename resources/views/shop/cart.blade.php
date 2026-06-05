@@ -102,19 +102,17 @@
                                               class="d-flex align-items-center justify-content-center">
                                             @csrf @method('PATCH')
                                             <div style="display:flex; border:2px solid var(--border);
-                                            border-radius:3px; overflow:hidden; height:38px;">
-                                                <button type="button"
-                                                        onclick="this.closest('form').querySelector('input').stepDown(); this.closest('form').submit()"
+                border-radius:3px; overflow:hidden; height:38px;">
+                                                <button type="submit" name="quantity" value="{{ max(1, $item['quantity'] - 1) }}"
                                                         style="background:#f5f5f5; border:none; padding:0 11px;
-                                                   font-size:15px; cursor:pointer; font-weight:700;">−</button>
-                                                <input type="number" name="quantity"
+                       font-size:15px; cursor:pointer; font-weight:700;">−</button>
+                                                <input type="number"
                                                        value="{{ $item['quantity'] }}" min="1"
                                                        style="width:48px; border:none; text-align:center;
-                                                  font-size:14px; font-weight:700; outline:none;">
-                                                <button type="button"
-                                                        onclick="this.closest('form').querySelector('input').stepUp(); this.closest('form').submit()"
+                      font-size:14px; font-weight:700; outline:none;">
+                                                <button type="submit" name="quantity" value="{{ $item['quantity'] + 1 }}"
                                                         style="background:#f5f5f5; border:none; padding:0 11px;
-                                                   font-size:15px; cursor:pointer; font-weight:700;">+</button>
+                       font-size:15px; cursor:pointer; font-weight:700;">+</button>
                                             </div>
                                         </form>
                                     </div>
