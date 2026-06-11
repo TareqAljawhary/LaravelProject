@@ -63,7 +63,7 @@
                 </div>
                 <div>
                     <div class="stat-value">
-                        ${{ number_format($orders->sum('total_price'), 2) }}
+                        ${{ number_format($orders->sum('total'), 2) }}
                     </div>
                     <div class="stat-label">Total Revenue</div>
                 </div>
@@ -104,10 +104,10 @@
                                         display:flex; align-items:center;
                                         justify-content:center; color:#fff;
                                         font-size:12px; font-weight:700; flex-shrink:0;">
-                                    {{ strtoupper(substr($order->first_name ?? 'U', 0, 1)) }}
+                                    {{ strtoupper(substr($order->name ?? 'U', 0, 1)) }}
                                 </div>
                                 <div style="font-weight:700; color:var(--navy);">
-                                    {{ $order->first_name }} {{ $order->last_name }}
+                                    {{ $order->name }}
                                 </div>
                             </div>
                         </td>
@@ -119,7 +119,7 @@
                         </td>
                         <td>
                         <span style="font-weight:800; color:var(--navy);">
-                            ${{ number_format($order->total_price, 2) }}
+                           ${{ number_format($order->total, 2) }}
                         </span>
                         </td>
                         <td>
